@@ -23,7 +23,9 @@ def test_run_async_rejects_overlapping_runs() -> None:
             )
             try:
                 await asyncio.wait_for(started.wait(), timeout=5)
-                with pytest.raises(RuntimeError, match="Application is already running"):
+                with pytest.raises(
+                    RuntimeError, match="Application is already running"
+                ):
                     await app.run_async(
                         pre_run=lambda: app.exit(result="second"),
                         set_exception_handler=False,
