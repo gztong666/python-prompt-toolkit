@@ -68,7 +68,7 @@ def _blocking_io(io: IO[str]) -> Iterator[None]:
     try:
         fd = io.fileno()
         blocking = os.get_blocking(fd)
-    except:  # noqa
+    except (AttributeError, OSError, ValueError):
         # Failed somewhere.
         # `get_blocking` can raise `OSError`.
         # The io object can raise `AttributeError` when no `fileno()` method is
