@@ -644,7 +644,8 @@ class Application(Generic[_AppResult]):
             because exceptionally, the drawing of the app, which happens in the
             event loop, can take a bit longer from time to time.
         """
-        assert not self._is_running, "Application is already running."
+        if self._is_running:
+            raise RuntimeError("Application is already running.")
 
         if not in_main_thread() or sys.platform == "win32":
             # Handling signals in other threads is not supported.
